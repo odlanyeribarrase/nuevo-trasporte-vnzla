@@ -1,0 +1,12 @@
+{"users": [
+{
+  "localId": "GFPLfdoSg1eo9GBPW3eig6TN8C93",
+  "email": "admin@transporte.com",
+  "emailVerified": false,
+  "passwordHash": "VqQlCR3OS/qtWtpsKfFmO89wDJqBtvg+PpG+E/qUQCNtUlMbsUb/yE0KCs2fdLwlEpxnYnCNqcZdDdBujpc34g==",
+  "salt": "9eZZfKekAhZ0vQ==",
+  "displayName": "Administrador Staging",
+  "createdAt": "1777486952010",
+  "disabled": false,
+  "providerUserInfo": []
+}]}
