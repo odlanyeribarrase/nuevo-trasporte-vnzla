@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore, collection, getDocs, doc, updateDoc } from "firebase/firestore";
+import { readFileSync } from 'fs';
 import 'dotenv/config';
 
 const firebaseConfig = {
@@ -14,8 +15,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const conductores = ['reinaldo@transporte.com', 'luisi@transporte.com', 'conductor2@demo.com', 'chofer2@test.com'];
-const ayudantes = ['odlanyer@transporte.com', 'albert@transporte.com'];
+// Lista local, fuera de Git (ver seed-users.example.json)
+const personal = JSON.parse(readFileSync('./seed-users.local.json', 'utf8'));
+const conductores = personal.filter(u => u.cargo === 'conductor').map(u => u.email);
+const ayudantes = personal.filter(u => u.cargo === 'ayudante').map(u => u.email);
 
 async function run() {
     console.log("Actualizando 'cargo' en la base de datos...");

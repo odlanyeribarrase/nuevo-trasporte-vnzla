@@ -17,6 +17,12 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+const SEED_PASSWORD = process.env.SEED_PASSWORD;
+if (!SEED_PASSWORD) {
+    console.error('Falta la variable SEED_PASSWORD en el .env');
+    process.exit(1);
+}
+
 // Data DUMMY
 const stops = [
     { id: "stop_1", nombre: "Parada 1 - Demo", orden: 1 },
@@ -26,11 +32,11 @@ const stops = [
 ];
 
 const users = [
-    { email: "empleado1@demo.com", clave: "123456789", nombre: "María García", rol: "usuario", parada: "stop_1" },
-    { email: "empleado2@demo.com", clave: "123456789", nombre: "José Pinto", rol: "usuario", parada: "stop_2" },
-    { email: "empleado3@demo.com", clave: "123456789", nombre: "Ana López", rol: "usuario", parada: "stop_4" },
-    { email: "empleado4@demo.com", clave: "123456789", nombre: "Pedro Sola", rol: "usuario", parada: "stop_2" },
-    { email: "conductor2@demo.com", clave: "123456789", nombre: "Raúl Driver", rol: "empleado_interno", parada: null }
+    { email: "empleado1@demo.com", clave: SEED_PASSWORD, nombre: "María García", rol: "usuario", parada: "stop_1" },
+    { email: "empleado2@demo.com", clave: SEED_PASSWORD, nombre: "José Pinto", rol: "usuario", parada: "stop_2" },
+    { email: "empleado3@demo.com", clave: SEED_PASSWORD, nombre: "Ana López", rol: "usuario", parada: "stop_4" },
+    { email: "empleado4@demo.com", clave: SEED_PASSWORD, nombre: "Pedro Sola", rol: "usuario", parada: "stop_2" },
+    { email: "conductor2@demo.com", clave: SEED_PASSWORD, nombre: "Raúl Driver", rol: "empleado_interno", parada: null }
 ];
 
 async function seedData() {

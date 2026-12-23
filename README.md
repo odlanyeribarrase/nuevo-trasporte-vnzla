@@ -14,3 +14,13 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Scripts de administración
+
+Leen las contraseñas del `.env` (no se sube a Git):
+
+- `SEED_PASSWORD`: `seed.js`, `clean_and_seed.js`, `set-passwords.js`
+- `STAGING_ADMIN_EMAIL` y `STAGING_ADMIN_PASSWORD`: `ensure_admin_staging.js`, `test_login_staging.js`; `reset_admin_staging.js` usa solo la contraseña
+- `NEW_ADMIN_PASSWORD`: `list_admins.js` (producción). Si no está definida, solo lista los administradores.
+
+`clean_and_seed.js` y `update_cargo.js` leen los usuarios de `seed-users.local.json`; copia `seed-users.example.json` como punto de partida.

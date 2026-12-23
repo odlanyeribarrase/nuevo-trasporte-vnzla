@@ -1,5 +1,6 @@
 import admin from 'firebase-admin';
 import { readFileSync } from 'fs';
+import 'dotenv/config';
 
 const serviceAccount = JSON.parse(readFileSync('./staging-service-account.json', 'utf8'));
 
@@ -10,8 +11,16 @@ admin.initializeApp({
 const db = admin.firestore();
 const auth = admin.auth();
 
-const ADMIN_EMAIL = 'admin@transporte.com';
-const ADMIN_PASSWORD = 'admin2026';
+const ADMIN_EMAIL = process.env.STAGING_ADMIN_EMAIL;
+if (!ADMIN_EMAIL) {
+    console.error('Falta la variable STAGING_ADMIN_EMAIL en el .env');
+    process.exit(1);
+}
+const ADMIN_PASSWORD = process.env.STAGING_ADMIN_PASSWORD;
+if (!ADMIN_PASSWORD) {
+    console.error('Falta la variable STAGING_ADMIN_PASSWORD en el .env');
+    process.exit(1);
+}
 const ADMIN_NAME = 'Administrador Staging';
 
 async function ensureAdmin() {
@@ -46,7 +55,6 @@ async function ensureAdmin() {
 
     console.log('\nSUCCESS!');
     console.log(`Email: ${ADMIN_EMAIL}`);
-    console.log(`Password: ${ADMIN_PASSWORD}`);
     process.exit(0);
 }
 

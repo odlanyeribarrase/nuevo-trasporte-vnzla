@@ -1,5 +1,6 @@
 import admin from 'firebase-admin';
 import { readFileSync } from 'fs';
+import 'dotenv/config';
 
 // Usa el service account de producción
 const serviceAccount = JSON.parse(readFileSync('./prod-service-account.json', 'utf8'));
@@ -40,9 +41,13 @@ async function listAdmins() {
         console.log('');
     }
 
-    // Ofrecer resetear la contraseña
-    const NEW_PASSWORD = 'Admin2024!';
-    console.log(`\n🔑 Reseteando contraseña de todos los admins a: ${NEW_PASSWORD}`);
+    // Solo resetea la contraseña si se define NEW_ADMIN_PASSWORD
+    const NEW_PASSWORD = process.env.NEW_ADMIN_PASSWORD;
+    if (!NEW_PASSWORD) {
+        console.log('NEW_ADMIN_PASSWORD no está definida: no se modificó ninguna contraseña.');
+        process.exit(0);
+    }
+    console.log('\n🔑 Reseteando contraseña de todos los admins...');
     for (const a of admins) {
         try {
             await authAdmin.updateUser(a.uid, { password: NEW_PASSWORD });
@@ -55,7 +60,6 @@ async function listAdmins() {
     console.log('\n📋 RESUMEN DE ACCESO ADMIN:');
     for (const a of admins) {
         console.log(`   Email    : ${a.email}`);
-        console.log(`   Contraseña: ${NEW_PASSWORD}`);
         console.log(`   URL      : http://localhost:5174/login`);
         console.log('');
     }

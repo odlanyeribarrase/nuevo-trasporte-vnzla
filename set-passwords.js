@@ -1,5 +1,12 @@
 import admin from 'firebase-admin';
 import { readFileSync, writeFileSync } from 'fs';
+import 'dotenv/config';
+
+const targetPassword = process.env.SEED_PASSWORD;
+if (!targetPassword) {
+    console.error('Falta la variable SEED_PASSWORD en el .env');
+    process.exit(1);
+}
 
 // Cargar credenciales
 const stagingAccount = JSON.parse(readFileSync('./staging-service-account.json', 'utf8'));
@@ -15,7 +22,6 @@ async function setDefaultPassword() {
     console.log('--- Iniciando actualización de contraseñas en Pruebas ---');
     let nextPageToken;
     let count = 0;
-    const targetPassword = '123456789';
 
     do {
         const listUsersResult = await stagingAuth.listUsers(1000, nextPageToken);

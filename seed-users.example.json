@@ -1,0 +1,5 @@
+[
+  { "nombre": "Conductor Demo", "email": "conductor@example.com", "rol": "empleado_interno", "cargo": "conductor" },
+  { "nombre": "Ayudante Demo", "email": "ayudante@example.com", "rol": "empleado_interno", "cargo": "ayudante" },
+  { "nombre": "Pasajero Demo", "email": "pasajero@example.com", "rol": "usuario" }
+]

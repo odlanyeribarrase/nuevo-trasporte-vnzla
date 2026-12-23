@@ -14,11 +14,19 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const email = 'admin@transporte.com';
-const password = 'admin2026';
+const email = process.env.STAGING_ADMIN_EMAIL;
+if (!email) {
+    console.error('Falta la variable STAGING_ADMIN_EMAIL en el .env');
+    process.exit(1);
+}
+const password = process.env.STAGING_ADMIN_PASSWORD;
+if (!password) {
+    console.error('Falta la variable STAGING_ADMIN_PASSWORD en el .env');
+    process.exit(1);
+}
 
 async function testLogin() {
-    console.log(`Attempting login for ${email} with password ${password}...`);
+    console.log(`Attempting login for ${email}...`);
     try {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         console.log("SUCCESS! Logged in as:", userCredential.user.email);

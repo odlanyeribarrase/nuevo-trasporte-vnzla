@@ -1,6 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
 import { getFirestore, collection, getDocs, doc, deleteDoc, setDoc } from "firebase/firestore";
+import { readFileSync } from 'fs';
 import 'dotenv/config';
 
 // 1. Tomamos las credenciales desde el .env
@@ -17,24 +18,15 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// Data solicitada por el usuario
-const newUsers = [
-    // Conductores
-    { nombre: "Reinaldo Ibarra", email: "reinaldo@transporte.com", clave: "123456789", rol: "empleado_interno" },
-    { nombre: "Luis Ibarra", email: "luisi@transporte.com", clave: "123456789", rol: "empleado_interno" },
+const SEED_PASSWORD = process.env.SEED_PASSWORD;
+if (!SEED_PASSWORD) {
+    console.error('Falta la variable SEED_PASSWORD en el .env');
+    process.exit(1);
+}
 
-    // Ayudantes de conductor
-    { nombre: "Odlanyer Ibarra", email: "odlanyer@transporte.com", clave: "123456789", rol: "empleado_interno" },
-    { nombre: "Albert Ibarra", email: "albert@transporte.com", clave: "123456789", rol: "empleado_interno" },
-
-    // Usuarios / Pasajeros
-    { nombre: "Haydee Pino", email: "haydee@transporte.com", clave: "123456789", rol: "usuario" },
-    { nombre: "Aidy Serrano", email: "aidy@transporte.com", clave: "123456789", rol: "usuario" },
-    { nombre: "Siara Ibarra", email: "siara@transporte.com", clave: "123456789", rol: "usuario" },
-    { nombre: "Luis Serrano", email: "luiss@transporte.com", clave: "123456789", rol: "usuario" },
-    { nombre: "Danyer Serrano", email: "danyer@transporte.com", clave: "123456789", rol: "usuario" },
-    { nombre: "Carlos Perez", email: "carlos@transporte.com", clave: "123456789", rol: "usuario" }
-];
+// Lista local, fuera de Git (ver seed-users.example.json)
+const newUsers = JSON.parse(readFileSync('./seed-users.local.json', 'utf8'))
+    .map(u => ({ ...u, clave: SEED_PASSWORD }));
 
 async function cleanAndSeed() {
     console.log("Iniciando limpieza de base de datos...");
@@ -63,11 +55,11 @@ async function cleanAndSeed() {
                 // Si el correo ya existe, firebase arroja error "auth/email-already-in-use".
                 // Como solo tenemos el SDK cliente, no podemos obtener el UID del usuario existente fácilmente sin loguearnos con él.
                 // Sin embargo, para no complicarlo logueando 1x1, si da error asumiremos un UID basado en el email para sobrescribir su doc localmente,
-                // o mejor aún, indicaremos que ya existe y que puede usar el email y clave 123456789 que ya estaban generados previamente.
+                // o mejor aún, indicaremos que ya existe y que puede usar el email y la clave que ya estaban generados previamente.
                 if (e.code === 'auth/email-already-in-use') {
-                    console.log(`ℹ️ La cuenta Auth ${u.email} ya existe. El usuario podrá iniciar sesión con ella (Clave original o 123456789). Se creará su perfil Firestore forzado usando una clave segura simulada.`);
+                    console.log(`ℹ️ La cuenta Auth ${u.email} ya existe. El usuario podrá iniciar sesión con ella (clave original). Se creará su perfil Firestore forzado usando una clave segura simulada.`);
                     // Fuerza un documento en Firestore para que sea visible (con un ID sintetico para este demo solo por ser cliente SDK, aunque lo ideal es admin sdk)
-                    // Haremos algo ingenioso: loguearnos con la cuenta si ya existe (asumiendo que tiene la clave 123456789)
+                    // Haremos algo ingenioso: loguearnos con la cuenta si ya existe (asumiendo que tiene la clave SEED_PASSWORD)
                     try {
                         const { signInWithEmailAndPassword } = await import("firebase/auth");
                         const loginCred = await signInWithEmailAndPassword(auth, u.email, u.clave);

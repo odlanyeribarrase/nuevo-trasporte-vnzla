@@ -27,3 +27,6 @@ dist-ssr
 .env*
 *-service-account.json
 firebase-admin-key.json
+
+users_*.json
+seed-users.local.json
