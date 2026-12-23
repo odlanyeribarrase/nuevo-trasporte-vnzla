@@ -20,19 +20,13 @@ export default function Login() {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [rememberEmail, setRememberEmail] = useState(false);
-    const [rememberPass, setRememberPass] = useState(false);
 
-    // Load remembered credentials
+    // Load remembered email
     React.useEffect(() => {
         const savedEmail = localStorage.getItem('remembered_email');
-        const savedPass = localStorage.getItem('remembered_pass');
         if (savedEmail) {
             setEmail(savedEmail);
             setRememberEmail(true);
-        }
-        if (savedPass) {
-            setPassword(savedPass);
-            setRememberPass(true);
         }
     }, []);
 
@@ -44,15 +38,6 @@ export default function Login() {
             localStorage.removeItem('remembered_email');
         }
     }, [email, rememberEmail]);
-
-    // Proactively save password if rememberPass is true
-    React.useEffect(() => {
-        if (rememberPass && password) {
-            localStorage.setItem('remembered_pass', password);
-        } else if (!rememberPass) {
-            localStorage.removeItem('remembered_pass');
-        }
-    }, [password, rememberPass]);
 
     // Token Verification States
     const [isEmailSent, setIsEmailSent] = useState(false);
@@ -261,6 +246,7 @@ export default function Login() {
                         <label>Correo Electrónico</label>
                         <input
                             type="email"
+                            autoComplete="username"
                             placeholder="tu@correo.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
@@ -273,6 +259,7 @@ export default function Login() {
                         <label>Contraseña</label>
                         <input
                             type="password"
+                            autoComplete={isLogin ? 'current-password' : 'new-password'}
                             placeholder="••••••••"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
@@ -292,18 +279,6 @@ export default function Login() {
                             />
                             <label htmlFor="remEmail" style={{ marginBottom: 0, fontSize: '0.85rem', color: 'var(--text-main)', cursor: 'pointer', userSelect: 'none' }}>
                                 Recordar mi correo electrónico
-                            </label>
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-                            <input
-                                type="checkbox"
-                                id="remPass"
-                                checked={rememberPass}
-                                onChange={(e) => setRememberPass(e.target.checked)}
-                                style={{ width: '16px', height: '16px', cursor: 'pointer' }}
-                            />
-                            <label htmlFor="remPass" style={{ marginBottom: 0, fontSize: '0.85rem', color: 'var(--text-main)', cursor: 'pointer', userSelect: 'none' }}>
-                                Recordar mi contraseña (opcional)
                             </label>
                         </div>
                     </div>
